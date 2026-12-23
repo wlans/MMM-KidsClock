@@ -1,0 +1,132 @@
+/* 1em is 1/24 of the width, so all the text scales with the size option */
+.kids-clock {
+    display: inline-block;
+    width: var(--kc-size);
+    max-width: 100%;
+    font-size: calc(var(--kc-size) / 24);
+    line-height: 1.4;
+    color: #fff;
+    text-align: center;
+    white-space: normal;
+}
+
+.kids-clock .kc-hour {
+    color: var(--kc-hour);
+}
+
+.kids-clock .kc-minute {
+    color: var(--kc-minute);
+}
+
+.kids-clock .kc-face {
+    display: block;
+    width: 100%;
+}
+
+.kids-clock .kc-rim {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.kids-clock .kc-tick {
+    stroke: #fff;
+    stroke-width: 1;
+}
+
+.kids-clock .kc-tick-big {
+    stroke-width: 3;
+}
+
+.kids-clock text {
+    fill: #fff;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.kids-clock .kc-number {
+    font-size: 27px;
+    font-weight: 700;
+    stroke: #000;
+    stroke-width: 6;
+    stroke-linejoin: round;
+    paint-order: stroke;
+}
+
+.kids-clock .kc-number.kc-on {
+    fill: var(--kc-hour);
+}
+
+.kids-clock .kc-label text {
+    fill: #b3b3b3;
+}
+
+.kids-clock .kc-label.kc-on text {
+    fill: var(--kc-minute);
+}
+
+.kids-clock .kc-label .kc-label-minutes {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.kids-clock .kc-label .kc-label-times {
+    font-size: 15px;
+}
+
+.kids-clock .kc-hour-space {
+    fill: var(--kc-hour);
+    fill-opacity: 0.4;
+}
+
+.kids-clock .kc-minute-arc {
+    fill: none;
+    stroke: var(--kc-minute);
+    stroke-width: 8;
+}
+
+.kids-clock .kc-hour-hand {
+    stroke: var(--kc-hour);
+    stroke-width: 11;
+    stroke-linecap: round;
+}
+
+.kids-clock .kc-minute-hand {
+    stroke: var(--kc-minute);
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+.kids-clock .kc-pin {
+    fill: #fff;
+}
+
+.kids-clock .kc-digital {
+    font-size: 3.2em;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.kids-clock .kc-words {
+    font-size: 1.15em;
+}
+
+.kids-clock .kc-explain {
+    margin-top: 1em;
+    padding-left: 0.8em;
+    border-left: 0.2em solid currentcolor;
+    text-align: left;
+}
+
+.kids-clock .kc-explain-title {
+    font-weight: 700;
+}
+
+.kids-clock .kc-explain-text {
+    color: #fff;
+}
+
+/* Room for two lines, so the module keeps its height from minute to minute */
+.kids-clock .kc-minute .kc-explain-text {
+    min-height: 2.8em;
+}

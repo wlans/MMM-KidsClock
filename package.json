@@ -1,0 +1,14 @@
+{
+  "name": "mmm-kidsclock",
+  "version": "1.0.0",
+  "description": "MagicMirror² module that teaches kids to read an analog clock, using the current time",
+  "main": "MMM-KidsClock.js",
+  "license": "MIT",
+  "keywords": ["magicmirror", "MagicMirror", "clock", "kids", "education"],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

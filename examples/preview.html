@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>MMM-KidsClock preview</title>
+<link rel="stylesheet" href="../MMM-KidsClock.css">
+<style>body { margin: 40px; background: #000; color: #aaa; font: 400 20px/1.5 "Roboto Condensed", sans-serif; }</style>
+<div class="module MMM-KidsClock"></div>
+<script>
+    // Just enough of MagicMirror to show the module. Try preview.html?simulatedTime=15:20&size=600
+    const Log = console;
+    const Module = {
+        register(name, module) {
+            const options = Object.fromEntries(new URLSearchParams(location.search));
+            for (const key in options) if (/^(true|false)$/.test(options[key])) options[key] = options[key] === "true";
+            Object.assign(module, { name, config: { ...module.defaults, ...options } });
+            module.start();
+            document.querySelector(".module").append(module.getDom());
+        }
+    };
+</script>
+<script src="../lib/explain.js"></script>
+<script src="../MMM-KidsClock.js"></script>
