@@ -8,6 +8,7 @@
     color: #fff;
     text-align: center;
     white-space: normal;
+    transform: translateY(calc(-1 * var(--kc-up)));
 }
 
 .kids-clock .kc-hour {
@@ -129,4 +130,35 @@
 /* Room for two lines, so the module keeps its height from minute to minute */
 .kids-clock .kc-minute .kc-explain-text {
     min-height: 2.8em;
+}
+
+/* The explanations to the right of the digital time */
+.kids-clock .kc-side {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.kids-clock .kc-side .kc-time {
+    flex: 0 0 8em;
+}
+
+.kids-clock .kc-side .kc-explanation {
+    flex: 1;
+    min-width: 0;
+}
+
+.kids-clock .kc-side .kc-explain {
+    margin-top: 0;
+    padding-left: 0.6em;
+    font-size: 0.9em;
+    line-height: 1.3;
+}
+
+.kids-clock .kc-side .kc-explain + .kc-explain {
+    margin-top: 0.6em;
+}
+
+.kids-clock .kc-side .kc-explain-text {
+    min-height: 2.6em;
 }

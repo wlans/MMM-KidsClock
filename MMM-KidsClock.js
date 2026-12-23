@@ -5,10 +5,12 @@ Module.register("MMM-KidsClock", {
 
     defaults: {
         size: 480, // width in pixels. Everything scales with it
+        moveUp: 0, // pixels. Negative moves it down
 
         showDigital: true, // 3:20
         showWords: true, // 20 minutes past 3
         showExplanation: true,
+        explanationPosition: "right", // of the digital time, or "below" it
         showMultiplication: true, // "4 × 5" beside the 4
 
         hourColor: "#F0997B",
@@ -55,26 +57,34 @@ Module.register("MMM-KidsClock", {
         const wrapper = document.createElement("div");
         wrapper.className = "kids-clock";
         wrapper.style.setProperty("--kc-size", `${size}px`);
+        wrapper.style.setProperty("--kc-up", `${Number(this.config.moveUp) || 0}px`);
         wrapper.style.setProperty("--kc-hour", this.config.hourColor);
         wrapper.style.setProperty("--kc-minute", this.config.minuteColor);
 
         wrapper.append(this.createFace());
+
+        const time = this.create("div", "kc-time");
+        const explanation = this.create("div", "kc-explanation");
+        const reading = this.create("div", "kc-reading");
+        reading.classList.toggle("kc-side", this.config.explanationPosition !== "below");
 
         if (this.config.showDigital) {
             this.digitalHour = this.create("span", "kc-hour");
             this.digitalMinute = this.create("span", "kc-minute");
             const digital = this.create("div", "kc-digital");
             digital.append(this.digitalHour, ":", this.digitalMinute);
-            wrapper.append(digital);
+            time.append(digital);
         }
         if (this.config.showWords) {
             this.wordsElement = this.create("div", "kc-words");
-            wrapper.append(this.wordsElement);
+            time.append(this.wordsElement);
         }
         if (this.config.showExplanation) {
-            this.hourText = this.createExplanation(wrapper, "kc-hour", "Short hand = hour");
-            this.minuteText = this.createExplanation(wrapper, "kc-minute", "Long hand = minutes");
+            this.hourText = this.createExplanation(explanation, "kc-hour", "Short hand = hour");
+            this.minuteText = this.createExplanation(explanation, "kc-minute", "Long hand = minutes");
         }
+        reading.append(...[time, explanation].filter((part) => part.hasChildNodes()));
+        wrapper.append(reading);
 
         this.wrapper = wrapper;
         this.update();
@@ -88,11 +98,11 @@ Module.register("MMM-KidsClock", {
         return element;
     },
 
-    createExplanation: function (wrapper, className, title) {
+    createExplanation: function (parent, className, title) {
         const box = this.create("div", `kc-explain ${className}`);
         const text = this.create("div", "kc-explain-text");
         box.append(this.create("div", "kc-explain-title", title), text);
-        wrapper.append(box);
+        parent.append(box);
         return text;
     },
 
